@@ -18,3 +18,14 @@ Extracted: 2026-11-27
 
 ## Important limitation
 - Question text and options are NOT stored as text in the file — they exist only inside the images. `questions.json` therefore has empty question_text/options. To get text, the images need OCR (Hindi + maths).
+
+## Website data (hosted, public)
+- GitHub repo: https://github.com/hiremesaurabhsharma-sketch/top-quiz-hub-railway-maths
+- CDN base: https://cdn.jsdelivr.net/gh/hiremesaurabhsharma-sketch/top-quiz-hub-railway-maths@main/
+- Questions data: https://cdn.jsdelivr.net/gh/hiremesaurabhsharma-sketch/top-quiz-hub-railway-maths@main/questions.json (2.5 MB, array of 5,697 objects)
+- Question/solution images: CDN base + `images/` + filename, e.g. `images/img_00001.webp`
+- Logo: CDN base + `logo.jpg`
+- Each question object: `{no, chapter_no, chapter, set, set_label, set_range, exam_tag, answer ("A"/"B"/"C"/"D"), question_image ("img_XXXXX.webp"), solution_image ("img_XXXXX.webp" or null), question_text ("", always empty), options ([], always empty)}`
+- The question image itself contains the question text + the 4 options (a/b/c/d) rendered in Hindi. The app must show the question image, show 4 answer buttons A/B/C/D, check against `answer`, and show the solution image on demand.
+- Intended quiz flow (same as the original app): home shows the 25 chapters with question counts → chapter shows its sets (25 questions each) → start a set as a 25-question test → result/score at the end with solutions.
+
